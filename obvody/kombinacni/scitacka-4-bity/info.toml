@@ -3,3 +3,4 @@ kategorie = "kombinacni"
 obtiznost = 3        # 1 začátečník, 2 středně pokročilý, 3 pokročilý
 stitky = ["výuková knihovna", "aritmetika", "podobvody"]
 zdroj = "Vestavěná knihovna LogicFlow „Číslicová technika – výukové prvky“, prvek 76477a84-5097-41e9-aa2f-a2f852a21185"
+prvky = ["76477a84-5097-41e9-aa2f-a2f852a21185"]   # identita prvku vestavěné knihovny programu

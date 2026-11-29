@@ -3,3 +3,4 @@ kategorie = "sekvencni"
 obtiznost = 2        # 1 začátečník, 2 středně pokročilý, 3 pokročilý
 stitky = ["funkční blok", "vnitřní zapojení", "sekvenční obvody", "podobvody", "klopný obvod"]
 zdroj = "Vestavěná knihovna LogicFlow „Funkční bloky – vnitřní zapojení“, prvek cf087cb5-9698-4cd9-afb6-7c375249e241"
+prvky = ["cf087cb5-9698-4cd9-afb6-7c375249e241"]   # identita prvku vestavěné knihovny programu

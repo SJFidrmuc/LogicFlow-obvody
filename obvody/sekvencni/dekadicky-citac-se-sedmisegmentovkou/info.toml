@@ -3,3 +3,4 @@ kategorie = "sekvencni"
 obtiznost = 2        # 1 začátečník, 2 středně pokročilý, 3 pokročilý
 stitky = ["čítač", "BCD", "sedmisegmentovka"]
 zdroj = "Vestavěný příklad programu LogicFlow 0.3"
+priklad = "Dekadický čítač se sedmisegmentovkou"   # název příkladu v programu (Soubor → Příklady)

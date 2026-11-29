@@ -6,7 +6,9 @@
 //!
 //! Každý obvod je ve složce `obvody/<kategorie>/<id>/` a obsahuje
 //! `obvod.logicflow` (s částí `info`: název, autoři, popis, licence)
-//! a `info.toml` (kategorie, obtížnost, štítky).
+//! a `info.toml` (kategorie, obtížnost, štítky, případně původ: `prvky` =
+//! identity prvků vestavěných knihoven programu, `priklad` = název příkladu
+//! v programu – podle nich program v CI hlídá, že nic z programu v knihovně nechybí).
 
 use logicflow_core::{ProjectFile, Simulator};
 use serde::Deserialize;
@@ -54,15 +56,32 @@ struct Knihovna {
     stitky: Vec<String>,
     #[serde(default)]
     zdroj: Option<String>,
+    /// Identity (uid) prvků vestavěných knihoven programu, kterým obvod odpovídá.
+    #[serde(default)]
+    prvky: Vec<String>,
+    /// Název příkladu v programu (Soubor → Příklady), ze kterého obvod pochází.
+    #[serde(default)]
+    priklad: Option<String>,
 }
 
 struct Obvod {
+    prvky: Vec<String>,
     kategorie: String,
     id: String,
     info: Info,
     obtiznost: u8,
     stitky: Vec<String>,
     zadani: bool,
+}
+
+/// Je text UUID ve tvaru `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`?
+fn je_uid(text: &str) -> bool {
+    let casti: Vec<&str> = text.split('-').collect();
+    casti.len() == 5
+        && casti
+            .iter()
+            .zip([8, 4, 4, 4, 12])
+            .all(|(c, n)| c.len() == n && c.bytes().all(|b| b.is_ascii_hexdigit()))
 }
 
 fn platne_id(id: &str) -> bool {
@@ -153,8 +172,17 @@ fn zkontroluj(slozka: &Path, kategorie: &str, chyby: &mut Vec<String>) -> Option
         chyba("obtiznost musí být 1, 2 nebo 3".into());
     }
     let _ = knihovna.zdroj;
+    for uid in &knihovna.prvky {
+        if !je_uid(uid) {
+            chyba(format!("prvky: „{uid}“ není identita prvku (UUID)"));
+        }
+    }
+    if knihovna.priklad.as_ref().is_some_and(|p| p.trim().is_empty()) {
+        chyba("priklad nesmí být prázdný".into());
+    }
 
     Some(Obvod {
+        prvky: knihovna.prvky.iter().map(|u| u.to_lowercase()).collect(),
         kategorie: kategorie.to_owned(),
         id,
         info,
@@ -254,6 +282,16 @@ fn main() -> ExitCode {
         }
     }
 
+    // Jeden prvek knihovny programu odpovídá nejvýš jednomu obvodu.
+    let mut videne: std::collections::HashMap<&str, String> = std::collections::HashMap::new();
+    for o in &obvody {
+        for uid in &o.prvky {
+            let kde = format!("{}/{}", o.kategorie, o.id);
+            if let Some(prvni) = videne.insert(uid, kde.clone()) {
+                chyby.push(format!("{kde}: prvek {uid} už má obvod {prvni}"));
+            }
+        }
+    }
     for o in &obvody {
         println!("ok  {}/{} – {}", o.kategorie, o.id, o.info.title);
     }

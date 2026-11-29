@@ -64,4 +64,12 @@ Na [www.logicflow-sim.cz](https://www.logicflow-sim.cz) na stránce **Knihovna o
 
 - Každý pull request schvaluje správce uvedený v `.github/CODEOWNERS` (zatím Mgr. Stanislav Jan Fidrmuc).
 - Příspěvek z formuláře: stáhnout soubor z Disku, doplnit `info` podle formuláře, vytvořit `info.toml`, spustit kontrolu s `katalog`, odeslat (vlastní commit nebo pull request).
+- **Obvody z programu LogicFlow:** každý příklad programu (Soubor → Příklady) a každý prvek vestavěných knihoven programu má v knihovně svůj obvod. V jeho `info.toml` je původ, podle kterého to CI programu kontroluje:
+
+  ```toml
+  prvky = ["2fb61d2d-120f-4578-bc83-37cb2672d765"]   # identity (uid) prvků vestavěné knihovny
+  priklad = "Poloviční sčítačka"                     # název příkladu v programu
+  ```
+
+  Když program přidá nový příklad nebo prvek, CI v repozitáři LogicFlow (krok „Online knihovna obvodů“, `python3 scripts/obvody.py kontrola`) upozorní, že tady chybí – pak se doplní pull requestem sem. Jeden prvek patří nejvýš k jednomu obvodu (hlídá kontrola). Když stejné zapojení v knihovně už je, jen se k existujícímu obvodu doplní `prvky`.
 - Před sloučením obvod otevřít v programu a vyzkoušet, zkontrolovat popis a vhodnost obsahu a u žáků i formu jména.
