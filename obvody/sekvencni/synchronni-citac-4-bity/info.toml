@@ -1,0 +1,5 @@
+# Údaje pro knihovnu obvodů (název, autor, popis a licence jsou v obvod.logicflow → "info")
+kategorie = "sekvencni"
+obtiznost = 2        # 1 začátečník, 2 středně pokročilý, 3 pokročilý
+stitky = ["výuková knihovna", "sekvenční obvody", "klopný obvod"]
+zdroj = "Vestavěná knihovna LogicFlow „Číslicová technika – výukové prvky“, prvek 9c8a6ed8-19b6-43c2-8dc4-514c06cf2ca1"

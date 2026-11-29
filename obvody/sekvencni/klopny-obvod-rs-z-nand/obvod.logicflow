@@ -1,0 +1,286 @@
+{
+  "format": 1,
+  "app": "LogicFlow 0.3.1",
+  "info": {
+    "title": "Klopný obvod RS z NAND",
+    "authors": [
+      "Mgr. Stanislav Jan Fidrmuc"
+    ],
+    "description": "Dvě hradla NAND se zpětnou vazbou, vstupy aktivní v nule (Sn, Rn). Sn = 0 nastaví Q = 1, Rn = 0 nuluje, Sn = Rn = 1 pamatuje; Sn = Rn = 0 je zakázaný stav (Q = Qn = 1). Pozor: po zapnutí jsou přepínače v 0, tedy v zakázaném stavu – nejdřív dejte do 1 jen jeden ze vstupů.",
+    "license": "CC BY 4.0",
+    "created": "2026-11-22",
+    "app_version": "0.3.1"
+  },
+  "circuit": {
+    "components": [
+      {
+        "id": 0,
+        "kind": {
+          "type": "switch",
+          "on": false
+        },
+        "pos": {
+          "x": 2,
+          "y": 0
+        },
+        "rotation": "R0",
+        "label": "Sn"
+      },
+      {
+        "id": 1,
+        "kind": {
+          "type": "switch",
+          "on": false
+        },
+        "pos": {
+          "x": 2,
+          "y": 3
+        },
+        "rotation": "R0",
+        "label": "Rn"
+      },
+      {
+        "id": 2,
+        "kind": {
+          "type": "gate",
+          "gate": "Nand",
+          "inputs": 2
+        },
+        "pos": {
+          "x": 17,
+          "y": 1
+        },
+        "rotation": "R0",
+        "label": ""
+      },
+      {
+        "id": 3,
+        "kind": {
+          "type": "gate",
+          "gate": "Nand",
+          "inputs": 2
+        },
+        "pos": {
+          "x": 17,
+          "y": 9
+        },
+        "rotation": "R0",
+        "label": ""
+      },
+      {
+        "id": 4,
+        "kind": {
+          "type": "led"
+        },
+        "pos": {
+          "x": 28,
+          "y": 1
+        },
+        "rotation": "R0",
+        "label": "Q"
+      },
+      {
+        "id": 5,
+        "kind": {
+          "type": "led"
+        },
+        "pos": {
+          "x": 28,
+          "y": 9
+        },
+        "rotation": "R0",
+        "label": "Qn"
+      }
+    ],
+    "wires": [
+      {
+        "id": 6,
+        "a": {
+          "x": 4,
+          "y": 0
+        },
+        "b": {
+          "x": 6,
+          "y": 0
+        }
+      },
+      {
+        "id": 7,
+        "a": {
+          "x": 6,
+          "y": 0
+        },
+        "b": {
+          "x": 14,
+          "y": 0
+        }
+      },
+      {
+        "id": 8,
+        "a": {
+          "x": 4,
+          "y": 3
+        },
+        "b": {
+          "x": 8,
+          "y": 3
+        }
+      },
+      {
+        "id": 9,
+        "a": {
+          "x": 8,
+          "y": 10
+        },
+        "b": {
+          "x": 14,
+          "y": 10
+        }
+      },
+      {
+        "id": 10,
+        "a": {
+          "x": 8,
+          "y": 3
+        },
+        "b": {
+          "x": 8,
+          "y": 10
+        }
+      },
+      {
+        "id": 11,
+        "a": {
+          "x": 20,
+          "y": 1
+        },
+        "b": {
+          "x": 22,
+          "y": 1
+        }
+      },
+      {
+        "id": 12,
+        "a": {
+          "x": 10,
+          "y": 8
+        },
+        "b": {
+          "x": 14,
+          "y": 8
+        }
+      },
+      {
+        "id": 13,
+        "a": {
+          "x": 22,
+          "y": 1
+        },
+        "b": {
+          "x": 26,
+          "y": 1
+        }
+      },
+      {
+        "id": 14,
+        "a": {
+          "x": 10,
+          "y": 15
+        },
+        "b": {
+          "x": 22,
+          "y": 15
+        }
+      },
+      {
+        "id": 15,
+        "a": {
+          "x": 10,
+          "y": 8
+        },
+        "b": {
+          "x": 10,
+          "y": 15
+        }
+      },
+      {
+        "id": 16,
+        "a": {
+          "x": 22,
+          "y": 1
+        },
+        "b": {
+          "x": 22,
+          "y": 15
+        }
+      },
+      {
+        "id": 17,
+        "a": {
+          "x": 20,
+          "y": 9
+        },
+        "b": {
+          "x": 24,
+          "y": 9
+        }
+      },
+      {
+        "id": 18,
+        "a": {
+          "x": 12,
+          "y": 2
+        },
+        "b": {
+          "x": 14,
+          "y": 2
+        }
+      },
+      {
+        "id": 19,
+        "a": {
+          "x": 24,
+          "y": 9
+        },
+        "b": {
+          "x": 26,
+          "y": 9
+        }
+      },
+      {
+        "id": 20,
+        "a": {
+          "x": 12,
+          "y": 17
+        },
+        "b": {
+          "x": 24,
+          "y": 17
+        }
+      },
+      {
+        "id": 21,
+        "a": {
+          "x": 12,
+          "y": 2
+        },
+        "b": {
+          "x": 12,
+          "y": 17
+        }
+      },
+      {
+        "id": 22,
+        "a": {
+          "x": 24,
+          "y": 9
+        },
+        "b": {
+          "x": 24,
+          "y": 17
+        }
+      }
+    ],
+    "next_id": 23
+  }
+}

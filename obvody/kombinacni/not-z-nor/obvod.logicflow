@@ -1,0 +1,126 @@
+{
+  "format": 1,
+  "app": "LogicFlow 0.3.1",
+  "info": {
+    "title": "NOT z NOR",
+    "authors": [
+      "Mgr. Stanislav Jan Fidrmuc"
+    ],
+    "description": "Invertor z jednoho hradla NOR se spojenými vstupy: Y = ¬(A + A) = ¬A.",
+    "license": "CC BY 4.0",
+    "created": "2026-11-22",
+    "app_version": "0.3.1"
+  },
+  "circuit": {
+    "components": [
+      {
+        "id": 0,
+        "kind": {
+          "type": "switch",
+          "on": false
+        },
+        "pos": {
+          "x": 2,
+          "y": 0
+        },
+        "rotation": "R0",
+        "label": "A"
+      },
+      {
+        "id": 1,
+        "kind": {
+          "type": "gate",
+          "gate": "Nor",
+          "inputs": 2
+        },
+        "pos": {
+          "x": 11,
+          "y": 0
+        },
+        "rotation": "R0",
+        "label": ""
+      },
+      {
+        "id": 2,
+        "kind": {
+          "type": "led"
+        },
+        "pos": {
+          "x": 20,
+          "y": 0
+        },
+        "rotation": "R0",
+        "label": "Y"
+      }
+    ],
+    "wires": [
+      {
+        "id": 3,
+        "a": {
+          "x": 4,
+          "y": 0
+        },
+        "b": {
+          "x": 6,
+          "y": 0
+        }
+      },
+      {
+        "id": 4,
+        "a": {
+          "x": 6,
+          "y": -1
+        },
+        "b": {
+          "x": 8,
+          "y": -1
+        }
+      },
+      {
+        "id": 5,
+        "a": {
+          "x": 6,
+          "y": 1
+        },
+        "b": {
+          "x": 8,
+          "y": 1
+        }
+      },
+      {
+        "id": 6,
+        "a": {
+          "x": 6,
+          "y": -1
+        },
+        "b": {
+          "x": 6,
+          "y": 1
+        }
+      },
+      {
+        "id": 7,
+        "a": {
+          "x": 14,
+          "y": 0
+        },
+        "b": {
+          "x": 16,
+          "y": 0
+        }
+      },
+      {
+        "id": 8,
+        "a": {
+          "x": 16,
+          "y": 0
+        },
+        "b": {
+          "x": 18,
+          "y": 0
+        }
+      }
+    ],
+    "next_id": 9
+  }
+}

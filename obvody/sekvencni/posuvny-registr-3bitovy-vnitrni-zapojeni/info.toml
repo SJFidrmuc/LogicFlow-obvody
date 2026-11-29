@@ -1,0 +1,5 @@
+# Údaje pro knihovnu obvodů (název, autor, popis a licence jsou v obvod.logicflow → "info")
+kategorie = "sekvencni"
+obtiznost = 2        # 1 začátečník, 2 středně pokročilý, 3 pokročilý
+stitky = ["funkční blok", "vnitřní zapojení", "sekvenční obvody", "podobvody"]
+zdroj = "Vestavěná knihovna LogicFlow „Funkční bloky – vnitřní zapojení“, prvek a6144984-2be9-41c5-bd02-86ea09030000"
