@@ -62,10 +62,14 @@ struct Knihovna {
     /// Název příkladu v programu (Soubor → Příklady), ze kterého obvod pochází.
     #[serde(default)]
     priklad: Option<String>,
+    /// Obvod je ve výběru na stránce Knihovna obvodů na webu projektu (VYBER.md).
+    #[serde(default)]
+    vyber: bool,
 }
 
 struct Obvod {
     prvky: Vec<String>,
+    vyber: bool,
     kategorie: String,
     id: String,
     info: Info,
@@ -183,6 +187,7 @@ fn zkontroluj(slozka: &Path, kategorie: &str, chyby: &mut Vec<String>) -> Option
 
     Some(Obvod {
         prvky: knihovna.prvky.iter().map(|u| u.to_lowercase()).collect(),
+        vyber: knihovna.vyber,
         kategorie: kategorie.to_owned(),
         id,
         info,
@@ -204,19 +209,38 @@ fn bunka(text: &str) -> String {
     text.replace('|', "\\|").replace('\n', " ")
 }
 
-fn katalog(obvody: &[Obvod]) -> String {
+/// Katalog jako Markdown: celý (KATALOG.md), nebo jen výběr (VYBER.md – obvody
+/// s `vyber = true`, pro stránku Knihovna obvodů na webu projektu).
+fn katalog(obvody: &[Obvod], jen_vyber: bool) -> String {
     let mut s = String::new();
-    s.push_str("# Katalog obvodů\n\n");
+    let vybrane: Vec<&Obvod> = obvody.iter().filter(|o| !jen_vyber || o.vyber).collect();
+    if jen_vyber {
+        s.push_str("# Výběr z knihovny obvodů\n\n");
+    } else {
+        s.push_str("# Katalog obvodů\n\n");
+    }
     s.push_str(
         "<!-- Tento soubor vytváří nástroj nastroje/kontrola – neupravujte ho ručně. -->\n\n",
     );
-    let _ = writeln!(
-        s,
-        "Počet obvodů v knihovně: {}. Všechny jsou pod licencí [CC BY 4.0](LICENSE): smíte je používat, upravovat a šířit, jen uveďte autora.\n",
-        obvody.len()
-    );
+    if jen_vyber {
+        let _ = writeln!(
+            s,
+            "Výběr {} obvodů z {} v knihovně (v info.toml `vyber = true`) pro stránku Knihovna obvodů na webu projektu. Všechny obvody jsou v [katalogu](KATALOG.md).\n",
+            vybrane.len(),
+            obvody.len()
+        );
+    } else {
+        let _ = writeln!(
+            s,
+            "Počet obvodů v knihovně: {}. Všechny jsou pod licencí [CC BY 4.0](LICENSE): smíte je používat, upravovat a šířit, jen uveďte autora.\n",
+            obvody.len()
+        );
+    }
     for (kat, nazev) in KATEGORIE {
-        let v: Vec<_> = obvody.iter().filter(|o| o.kategorie == kat).collect();
+        let v: Vec<_> = vybrane.iter().filter(|o| o.kategorie == kat).collect();
+        if jen_vyber && v.is_empty() {
+            continue;
+        }
         let _ = writeln!(s, "## {nazev}\n");
         if v.is_empty() {
             s.push_str("Zatím žádné obvody – [přidejte první](CONTRIBUTING.md).\n\n");
@@ -296,8 +320,12 @@ fn main() -> ExitCode {
         println!("ok  {}/{} – {}", o.kategorie, o.id, o.info.title);
     }
     if psat_katalog {
-        if let Err(e) = fs::write(koren.join("KATALOG.md"), katalog(&obvody)) {
+        if let Err(e) = fs::write(koren.join("KATALOG.md"), katalog(&obvody, false)) {
             eprintln!("KATALOG.md nejde zapsat: {e}");
+            return ExitCode::FAILURE;
+        }
+        if let Err(e) = fs::write(koren.join("VYBER.md"), katalog(&obvody, true)) {
+            eprintln!("VYBER.md nejde zapsat: {e}");
             return ExitCode::FAILURE;
         }
         println!("Zapsán KATALOG.md, počet obvodů: {}.", obvody.len());

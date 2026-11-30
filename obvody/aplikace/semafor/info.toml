@@ -4,3 +4,4 @@ obtiznost = 2        # 1 začátečník, 2 středně pokročilý, 3 pokročilý
 stitky = ["výuková knihovna", "aplikace", "klopný obvod"]
 zdroj = "Vestavěná knihovna LogicFlow „Číslicová technika – výukové prvky“, prvek 2ca55177-224c-4e20-9642-421a553a8480"
 prvky = ["2ca55177-224c-4e20-9642-421a553a8480"]   # identita prvku vestavěné knihovny programu
+vyber = true   # ve výběru na stránce Knihovna obvodů na webu projektu

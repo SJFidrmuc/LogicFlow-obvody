@@ -4,3 +4,4 @@ obtiznost = 1        # 1 začátečník, 2 středně pokročilý, 3 pokročilý
 stitky = ["hradla", "pravdivostní tabulka"]
 zdroj = "Vestavěný příklad programu LogicFlow 0.3"
 priklad = "Hradla AND a OR"   # název příkladu v programu (Soubor → Příklady)
+vyber = true   # ve výběru na stránce Knihovna obvodů na webu projektu

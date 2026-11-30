@@ -72,4 +72,5 @@ Na [www.logicflow-sim.cz](https://www.logicflow-sim.cz) na stránce **Knihovna o
   ```
 
   Když program přidá nový příklad nebo prvek, CI v repozitáři LogicFlow (krok „Online knihovna obvodů“, `python3 scripts/obvody.py kontrola`) upozorní, že tady chybí – pak se doplní pull requestem sem. Jeden prvek patří nejvýš k jednomu obvodu (hlídá kontrola). Když stejné zapojení v knihovně už je, jen se k existujícímu obvodu doplní `prvky`.
+- **Výběr na webu projektu:** stránka Knihovna obvodů na www.logicflow-sim.cz ukazuje jen výběr – obvody s `vyber = true` v `info.toml` (vybírá správce; kontrola z nich vytvoří `VYBER.md`). Celá knihovna je v `KATALOG.md` a později na samostatném webu knihovny.
 - Před sloučením obvod otevřít v programu a vyzkoušet, zkontrolovat popis a vhodnost obsahu a u žáků i formu jména.

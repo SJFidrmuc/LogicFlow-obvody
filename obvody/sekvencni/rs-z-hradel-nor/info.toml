@@ -5,3 +5,4 @@ stitky = ["klopný obvod", "RS", "paměť"]
 zdroj = "Vestavěný příklad programu LogicFlow 0.3"
 prvky = ["81a2b144-b7af-4a21-9918-e0f7bb483196"]   # stejné zapojení jako prvek výukové knihovny programu
 priklad = "Klopný obvod RS z hradel NOR"   # název příkladu v programu (Soubor → Příklady)
+vyber = true   # ve výběru na stránce Knihovna obvodů na webu projektu

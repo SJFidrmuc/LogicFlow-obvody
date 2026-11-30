@@ -5,3 +5,4 @@ stitky = ["registr", "posuvný registr", "klopný obvod", "D"]
 zdroj = "Vestavěný příklad programu LogicFlow 0.3"
 prvky = ["622b9a50-b32c-40dc-9997-1e679198914d"]   # stejné zapojení jako prvek výukové knihovny programu
 priklad = "Posuvný registr 4 bity"   # název příkladu v programu (Soubor → Příklady)
+vyber = true   # ve výběru na stránce Knihovna obvodů na webu projektu

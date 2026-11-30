@@ -4,3 +4,4 @@ obtiznost = 2        # 1 začátečník, 2 středně pokročilý, 3 pokročilý
 stitky = ["čítač", "klopný obvod", "T", "asynchronní"]
 zdroj = "Vestavěný příklad programu LogicFlow 0.3"
 priklad = "Čítač 0–7 z klopných obvodů T"   # název příkladu v programu (Soubor → Příklady)
+vyber = true   # ve výběru na stránce Knihovna obvodů na webu projektu

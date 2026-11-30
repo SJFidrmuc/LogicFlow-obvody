@@ -5,3 +5,4 @@ stitky = ["sčítačka", "podobvody"]
 zdroj = "Vestavěný příklad programu LogicFlow 0.3"
 prvky = ["421820ab-286a-47b3-b52d-169a33bc7385"]   # stejné zapojení jako prvek výukové knihovny programu
 priklad = "Úplná sčítačka ze dvou podobvodů"   # název příkladu v programu (Soubor → Příklady)
+vyber = true   # ve výběru na stránce Knihovna obvodů na webu projektu
