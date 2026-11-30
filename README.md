@@ -49,8 +49,8 @@ Automatická kontrola (GitHub Actions) u každé změny ověří, že se obvod v
 
 ## Plán
 
-- **Teď:** knihovna v tomto repozitáři, katalog, formulář na webu.
-- **Později:** web knihovny s náhledy obvodů a filtrem (obvody.logicflow-sim.cz) a online knihovna přímo v panelu Knihovna součástek v programu.
+- **Teď:** knihovna v tomto repozitáři, katalog, formulář na webu; na stránce Knihovna obvodů na webu projektu výběr ([VYBER.md](VYBER.md)), celý katalog na samostatné stránce webu.
+- **Později:** samostatný web knihovny (obvody.logicflow-sim.cz) s náhledy obvodů, záložkami podle témat (hradla a kombinační obvody, aritmetika a převodníky, klopné obvody, čítače a registry, aplikace, vnitřní zapojení bloků, úlohy), hledáním a filtrem obtížnosti – na webu projektu zůstane výběr z knihovny; a online knihovna přímo v panelu Knihovna součástek v programu.
 
 ---
 

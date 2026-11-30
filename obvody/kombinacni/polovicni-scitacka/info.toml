@@ -3,3 +3,6 @@ kategorie = "kombinacni"
 obtiznost = 1        # 1 začátečník, 2 středně pokročilý, 3 pokročilý
 stitky = ["sčítačka", "XOR", "AND"]
 zdroj = "Vestavěný příklad programu LogicFlow 0.3"
+prvky = ["6d18d9c0-5678-4fe3-8754-cf345c481684"]   # stejné zapojení jako prvek výukové knihovny programu
+priklad = "Poloviční sčítačka"   # název příkladu v programu (Soubor → Příklady)
+vyber = true   # ve výběru na stránce Knihovna obvodů na webu projektu

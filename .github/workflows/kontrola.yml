@@ -27,9 +27,9 @@ jobs:
           workspaces: nastroje/kontrola
       - name: Kontrola a katalog
         run: cargo run --locked --manifest-path nastroje/kontrola/Cargo.toml -- katalog
-      - name: KATALOG.md je aktuální
+      - name: KATALOG.md a VYBER.md jsou aktuální
         run: |
-          if ! git diff --exit-code -- KATALOG.md; then
-            echo "::error::KATALOG.md neodpovídá obvodům. Spusťte: cargo run --manifest-path nastroje/kontrola/Cargo.toml -- katalog"
+          if ! git diff --exit-code -- KATALOG.md VYBER.md || [ -n "$(git status --porcelain -- VYBER.md)" ]; then
+            echo "::error::KATALOG.md nebo VYBER.md neodpovídá obvodům. Spusťte: cargo run --manifest-path nastroje/kontrola/Cargo.toml -- katalog"
             exit 1
           fi
