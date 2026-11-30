@@ -181,7 +181,11 @@ fn zkontroluj(slozka: &Path, kategorie: &str, chyby: &mut Vec<String>) -> Option
             chyba(format!("prvky: „{uid}“ není identita prvku (UUID)"));
         }
     }
-    if knihovna.priklad.as_ref().is_some_and(|p| p.trim().is_empty()) {
+    if knihovna
+        .priklad
+        .as_ref()
+        .is_some_and(|p| p.trim().is_empty())
+    {
         chyba("priklad nesmí být prázdný".into());
     }
 
