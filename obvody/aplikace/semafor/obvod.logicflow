@@ -112,7 +112,8 @@
       {
         "id": 7,
         "kind": {
-          "type": "led"
+          "type": "led",
+          "color": "yellow"
         },
         "pos": {
           "x": 42,
@@ -124,7 +125,8 @@
       {
         "id": 8,
         "kind": {
-          "type": "led"
+          "type": "led",
+          "color": "green"
         },
         "pos": {
           "x": 42,
